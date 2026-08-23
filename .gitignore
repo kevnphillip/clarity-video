@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+.DS_Store
+.idea/
+.vscode/
+exports/
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.mkv
+*.avi
