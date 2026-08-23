@@ -43,15 +43,31 @@ PROFILES: Dict[str, ExportProfile] = {
 
 HDR_TRANSFERS = {"smpte2084", "arib-std-b67"}
 
+def find_binary(name: str) -> str | None:
+    detected = shutil.which(name)
+    if detected:
+        return detected
+
+    common_locations = [
+        Path("/usr/local/bin") / name,       # Intel Homebrew
+        Path("/opt/homebrew/bin") / name,    # Apple Silicon Homebrew
+        Path("/usr/bin") / name,
+    ]
+
+    for location in common_locations:
+        if location.is_file():
+            return str(location)
+
+    return None
 
 def dependencies_available() -> bool:
-    return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+    return bool(find_binary("ffmpeg") and find_binary("ffprobe"))
 
 
 def probe_video(path: str) -> Dict[str, Any]:
     result = subprocess.run(
         [
-            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            find_binary("ffprobe") or "ffprobe", "-v", "error", "-select_streams", "v:0",
             "-show_entries",
             "stream=width,height,codec_name,r_frame_rate,color_transfer:format=duration,size",
             "-of", "json", path,
@@ -115,7 +131,7 @@ def build_ffmpeg_command(
 ) -> List[str]:
     profile = PROFILES[profile_key]
     return [
-        "ffmpeg", "-hide_banner", "-y", "-i", input_path,
+        find_binary("ffmpeg") or "ffmpeg", "-hide_banner", "-y", "-i", input_path,
         "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "-1",
         "-vf", video_filter(profile_key, color_transfer),
         "-c:v", "libx264", "-preset", "slow", "-crf", str(profile.crf),
