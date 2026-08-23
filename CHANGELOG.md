@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-08-23
+
+- Added original Clarity Video blue-and-white application branding.
+- Added macOS ICNS, Windows ICO and cross-platform PNG icons.
+- Updated the GUI and application bundle name.
+- Added packaged-app discovery for Intel and Apple Silicon Homebrew FFmpeg paths.
+- Updated the desktop build to bundle visual assets automatically.
+
 ## 0.2.0 — 2026-08-23
 
 - Refactored the tested FFmpeg pipeline into a shared Python engine.

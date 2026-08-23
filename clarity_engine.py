@@ -43,22 +43,20 @@ PROFILES: Dict[str, ExportProfile] = {
 
 HDR_TRANSFERS = {"smpte2084", "arib-std-b67"}
 
+
 def find_binary(name: str) -> str | None:
     detected = shutil.which(name)
     if detected:
         return detected
-
-    common_locations = [
-        Path("/usr/local/bin") / name,       # Intel Homebrew
-        Path("/opt/homebrew/bin") / name,    # Apple Silicon Homebrew
+    for location in (
+        Path("/usr/local/bin") / name,
+        Path("/opt/homebrew/bin") / name,
         Path("/usr/bin") / name,
-    ]
-
-    for location in common_locations:
+    ):
         if location.is_file():
             return str(location)
-
     return None
+
 
 def dependencies_available() -> bool:
     return bool(find_binary("ffmpeg") and find_binary("ffprobe"))

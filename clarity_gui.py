@@ -23,13 +23,25 @@ APP_DIR = Path(__file__).resolve().parent
 EXPORT_DIR = export_directory(create=False)
 
 
+def resource_path(relative_path: str) -> Path:
+    bundle_root = Path(getattr(sys, "_MEIPASS", APP_DIR))
+    return bundle_root / relative_path
+
+
 class ClarityApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Clarity 4K Converter")
+        self.title("Clarity Video")
         self.geometry("720x610")
         self.minsize(660, 560)
         self.configure(bg="#111318")
+        try:
+            self._brand_icon = tk.PhotoImage(
+                file=str(resource_path("assets/clarity-icon-1024.png"))
+            )
+            self.iconphoto(True, self._brand_icon)
+        except tk.TclError:
+            self._brand_icon = None
 
         self.input_path = tk.StringVar()
         self.profile = tk.StringVar(value="whatsapp-safe")
@@ -61,7 +73,7 @@ class ClarityApp(tk.Tk):
         root = ttk.Frame(self, padding=24)
         root.pack(fill="both", expand=True)
 
-        ttk.Label(root, text="Clarity 4K Converter", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(root, text="Clarity Video", style="Title.TLabel").pack(anchor="w")
         ttk.Label(
             root,
             text="Prepare iPhone, camera, H.264 and HEVC videos for WhatsApp or Instagram.",

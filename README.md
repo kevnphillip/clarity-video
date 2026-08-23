@@ -2,6 +2,8 @@
 
 Clarity Video prepares high-resolution videos for WhatsApp Status and Instagram while minimizing unnecessary quality loss during platform recompression.
 
+![Clarity Video icon](assets/clarity-icon-1024.png)
+
 It accepts common H.264 and HEVC sources, including 4K video, detects HDR transfer metadata, converts HDR to compatible SDR/BT.709, and exports H.264/AAC MP4 files.
 
 ## Validated export profiles

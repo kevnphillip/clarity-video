@@ -1,1 +1,2 @@
 pyinstaller>=6.0,<7.0
+pillow>=10.0,<13.0
